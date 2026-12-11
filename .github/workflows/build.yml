@@ -1,0 +1,42 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Put project files in place
+        run: |
+          if [ -d Batch1_project_files ]; then
+            cp -rn Batch1_project_files/. . || true
+          fi
+          ls -la
+          echo "Page images found: $(find . -path '*assets/www/pages/*' -name '*.webp' | wc -l) (should be 238)"
+          if [ -d Batch1_project_files/app/src/main/assets/www/pages ]; then
+            mkdir -p app/src/main/assets/www/pages
+            cp -rn Batch1_project_files/app/src/main/assets/www/pages/. app/src/main/assets/www/pages/ || true
+          fi
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug and release APKs
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ethiopia-constitution-apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            app/build/outputs/apk/release/*.apk
