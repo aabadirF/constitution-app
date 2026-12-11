@@ -12,15 +12,12 @@ jobs:
 
       - name: Put project files in place
         run: |
-          if [ -d Batch1_project_files ]; then
-            cp -rn Batch1_project_files/. . || true
-          fi
-          ls -la
-          echo "Page images found: $(find . -path '*assets/www/pages/*' -name '*.webp' | wc -l) (should be 238)"
-          if [ -d Batch1_project_files/app/src/main/assets/www/pages ]; then
-            mkdir -p app/src/main/assets/www/pages
-            cp -rn Batch1_project_files/app/src/main/assets/www/pages/. app/src/main/assets/www/pages/ || true
-          fi
+          for d in Batch*/; do
+            cp -rn "$d". . || true
+          done
+          for l in am om ti so; do
+            echo "$l: $(ls app/src/main/assets/www/pages/$l 2>/dev/null | wc -l) pages"
+          done
 
       - uses: actions/setup-java@v4
         with:
