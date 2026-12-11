@@ -1,0 +1,8 @@
+<resources>
+    <!-- A dark theme lets the reader follow the phone's dark mode (prefers-color-scheme). -->
+    <style name="Theme.Constitution" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/navy</item>
+        <item name="android:colorPrimary">@color/navy</item>
+        <item name="android:colorAccent">@color/gold</item>
+    </style>
+</resources>
